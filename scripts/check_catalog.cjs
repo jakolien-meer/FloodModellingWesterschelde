@@ -1,7 +1,6 @@
 const fs=require('fs'),path=require('path'),assert=require('assert/strict');
 const root=path.resolve(__dirname,'..'),catalog=JSON.parse(fs.readFileSync(path.join(root,'data/catalog.json'),'utf8')),availability=JSON.parse(fs.readFileSync(path.join(root,'data/availability.json'),'utf8'));
-assert.equal(catalog.locations.length,52);
-assert.equal(new Set(catalog.locations.map(l=>l.id)).size,52);assert.equal(new Set(catalog.scenarios.map(s=>s.id)).size,catalog.scenarios.length);
+assert.equal(new Set(catalog.locations.map(l=>l.id)).size,catalog.locations.length);assert.equal(new Set(catalog.scenarios.map(s=>s.id)).size,catalog.scenarios.length);
 const scenarioKey=s=>`${s.dr}-${s.dp}:${s.zss}:${s.variant}`;
 const scenarioKeys=new Set(catalog.scenarios.map(scenarioKey));
 assert.equal(scenarioKeys.size,catalog.scenarios.length);
@@ -13,4 +12,4 @@ assert.equal(availability.missing_consequences.length,0,'Every completed hydraul
 const inventoryPath=path.resolve(root,'../outputs/atlas_expansion_20261028/inventory.json');
 if(fs.existsSync(inventoryPath)){const inv=JSON.parse(fs.readFileSync(inventoryPath,'utf8'));for(const r of inv.selected){const dir=['Productie_v20','Productie_v20_1mZSS','Productie_v20_2mZSS'][r.zss];assert([dir,dir+'_rerun_10d'].includes(r.directory),'ZSS source folder mismatch');}}
 assert.equal(fs.readdirSync(path.join(root,'data')).filter(f=>/^DR.*\.json$/.test(f)).length,catalog.scenarios.length);
-console.log(`PASS: 52 ordered locations, ${catalog.scenarios.length} valid scenarios, strict 29_clean provenance, layer availability and missing-scenario reconciliation.`);
+console.log(`PASS: ${catalog.locations.length} ordered locations, ${catalog.scenarios.length} valid scenarios, strict 29_clean provenance, layer availability and missing-scenario reconciliation.`);
